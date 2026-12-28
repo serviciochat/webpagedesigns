@@ -1,0 +1,62 @@
+name: Sync and build five independent website copies
+
+on:
+  push:
+    paths:
+      - ".github/workflows/sync-sites.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  copy-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out collection
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Copy original repositories without modifying them
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/originals sites
+          git clone --depth 1 https://github.com/serviciochat/pizzeriapagina.git /tmp/originals/pizzeriapagina
+          git clone --depth 1 https://github.com/serviciochat/Paginaejemplo.git /tmp/originals/paginaejemplo
+          git clone --depth 1 https://github.com/serviciochat/Paginacomida.git /tmp/originals/paginacomida
+          git clone --depth 1 https://github.com/serviciochat/Examplepage.git /tmp/originals/examplepage
+          git clone --depth 1 https://github.com/serviciochat/Pruebaadepaginas.git /tmp/originals/pruebaadepaginas
+
+          for name in pizzeriapagina paginaejemplo paginacomida examplepage pruebaadepaginas; do
+            rm -rf "sites/$name"
+            mkdir -p "sites/$name"
+            rsync -a --exclude='.git' "/tmp/originals/$name/" "sites/$name/"
+          done
+
+      - name: Build the original pizzeria app for its portfolio path
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Compile pizzeria
+        shell: bash
+        run: |
+          set -euo pipefail
+          sed -i 's|base: "/pizzeriapagina/"|base: "/sites/pizzeriapagina/dist/"|' sites/pizzeriapagina/vite.config.ts
+          cd sites/pizzeriapagina
+          npm install
+          npm run build -- --outDir dist
+
+      - name: Commit complete copies and generated pizzeria page
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A sites index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Sync complete standalone copies of all five websites"
+            git push origin main
+          fi
