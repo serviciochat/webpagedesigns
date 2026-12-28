@@ -48,6 +48,7 @@ jobs:
           cd sites/pizzeriapagina
           npm install
           npm run build -- --outDir dist
+          rm -rf node_modules
 
       - name: Commit complete copies and generated pizzeria page
         shell: bash
