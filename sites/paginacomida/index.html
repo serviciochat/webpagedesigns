@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brasa Club 3D</title>
+<meta name="claude:search" content="Página de storytelling con animación 3D sobre fotos de una hamburguesa y papas fritas, de una marca ficticia. Al hacer scroll la hamburguesa se separa en capas, se acerca la carne entre brasas y las papas saltan de la caja.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;800&display=swap');
+:root{--crema:#fff3dc;--amarillo:#ffc53d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#b8261b;color:var(--crema);font:500 16px/1.5 Manrope,system-ui,sans-serif;overflow-x:hidden}
+#stage{position:fixed;left:0;top:0;width:100%;height:100lvh;overflow:hidden;perspective:1200px}
+#burger,#fries{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
+.pz{position:absolute;left:0;top:0;width:100%;height:100%;background-size:100% 100%;will-change:transform}
+#burger .pz{background-image:url(1798124635888.png)}#fries .pz{background-image:url(papas.webp)}
+#burger{filter:drop-shadow(0 22px 18px rgba(0,0,0,.4))}#fries{filter:drop-shadow(0 18px 16px rgba(0,0,0,.35))}
+#glow{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 50% 75%,rgba(255,110,0,.75),transparent 60%)}
+#sparks i{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffb02e;box-shadow:0 0 8px 3px rgba(255,120,0,.7)}
+main{position:relative;z-index:1}
+section{min-height:130vh;display:flex;align-items:flex-end;padding:0 7vw 9vh}
+section>div{max-width:420px;position:sticky;bottom:9vh;text-shadow:0 2px 14px rgba(0,0,0,.45);opacity:0;transform:translateY(40px);transition:.6s}
+section>div.on{opacity:1;transform:none}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;text-transform:uppercase}
+h1{font-size:clamp(54px,13vw,104px)}h2{font-size:clamp(40px,10vw,72px);margin-bottom:10px}
+.k{color:var(--amarillo);font-weight:800;margin-bottom:6px}
+ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+li{border:1px solid rgba(255,243,220,.5);border-radius:99px;padding:3px 12px;font-size:14px}
+button{margin-top:18px;border:0;border-radius:99px;background:var(--amarillo);color:#3a1005;font:800 16px Manrope,sans-serif;padding:14px 26px;cursor:pointer}
+small{display:block;margin-top:14px;opacity:.75}
+#bar{position:fixed;left:0;top:0;height:4px;background:var(--amarillo);width:0;z-index:2}
+@media(min-width:800px) and (orientation:landscape){section{align-items:center}section>div{bottom:auto;top:28vh;align-self:flex-start;margin-top:28vh}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+/* Sección de menú separada: no altera las escenas ni la animación original. */
+#menu-entry{min-height:55vh;justify-content:center;align-items:center;text-align:center;padding:60px 7vw}
+#menu-entry>div{position:static;opacity:1;transform:none;text-shadow:none}
+#menu-catalog[hidden]{display:none}
+#menu-catalog{min-height:100vh;display:block;padding:64px 6vw 90px;background:#b8261b;color:var(--crema)}
+#menu-catalog .menu-wrap{max-width:1050px;margin:auto;position:static;opacity:1;transform:none;text-shadow:none;transition:none}
+#menu-catalog h2{margin:32px 0 16px}
+#menu-catalog .menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}
+#menu-catalog .menu-card{background:#fff3dc;color:#32140d;border-radius:16px;padding:20px;min-width:0}
+#menu-catalog .menu-card>span{font-size:38px;display:block;margin-bottom:10px}
+#menu-catalog .menu-card h3{font-size:18px;margin-bottom:6px}
+#menu-catalog .menu-card p{font-size:13px;color:#785f53}
+@media(max-width:650px){#menu-catalog .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#menu-catalog .menu-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+#menu-catalog .menu-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+#menu-catalog .menu-card img{display:block;width:100%;height:190px;object-fit:cover}
+#menu-catalog .menu-info{padding:16px;display:flex;flex-direction:column;flex:1}
+#menu-catalog .menu-info p{min-height:40px}
+#menu-catalog .menu-buy{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap}
+#menu-catalog .menu-buy strong{font-size:18px;color:#9d281b}
+#menu-catalog .menu-buy button{margin:0;padding:10px 14px;font-size:13px}
+#menu-catalog .cart-box{background:#fff3dc;color:#32140d;border-radius:16px;padding:18px;margin:20px 0 30px;scroll-margin-top:18px}
+#menu-catalog .cart-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#menu-catalog .cart-head h3{font-size:23px}
+#menu-catalog .cart-head strong{font-size:22px;color:#9d281b}
+#menu-catalog .cart-empty{color:#785f53;font-size:14px;margin-top:12px}
+#menu-catalog .cart-line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #e7d6bd;font-size:14px}
+#menu-catalog .cart-line strong{white-space:nowrap}
+@media(max-width:650px){#menu-catalog .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#menu-catalog .menu-card img{height:130px}#menu-catalog .menu-info{padding:12px}#menu-catalog .menu-buy button{width:100%}}
+@media(max-width:390px){#menu-catalog .menu-grid{grid-template-columns:1fr}#menu-catalog .menu-card img{height:180px}}
+
+
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stage" aria-label="Hamburguesa y papas fritas" role="img"><div id="glow"></div><div id="burger"></div><div id="fries"></div><div id="sparks"></div></div>
+
+
+
+<main>
+<section><div><p class="k">Brasa Club presenta</p><h1>La gran mordida</h1><p>Una historia en cuatro actos. Desliza hacia abajo ↓</p><small>Marca ficticia, página de demostración</small></div></section>
+
+<section><div><p class="k">Acto 1</p><h2>Capa por capa</h2><p>Nada se esconde. Así se arma una hamburguesa que vale la pena.</p><ul><li>Pan brioche</li><li>Kétchup y mostaza</li><li>Cebolla y pepinillos</li><li>Tomate</li><li>Lechuga</li><li>Tocino</li><li>Carne y queso</li><li>Salsa de hierbas</li></ul></div></section>
+<section><div><p class="k">Acto 2</p><h2>Fuego vivo</h2><p>La carne toca la parrilla, saltan las brasas y el queso se rinde sobre ella.</p></div></section>
+<section><div><p class="k">Acto 3</p><h2>Lluvia de papas</h2><p>Doradas, crujientes y con demasiada energía para quedarse en la caja.</p></div></section>
+<section><div><p class="k">Final</p><h2>El combo perfecto</h2><p>Hamburguesa y papas, juntas como debe ser.</p><button id="again">Ver otra vez</button></div></section>
+<section id="menu-entry" aria-label="Abrir menú">
+ <div><p class="k">Brasa Club</p><h2>¿Qué se te antoja?</h2><button id="open-menu" type="button">Ver menú</button></div>
+</section>
+<section id="menu-catalog" aria-label="Menú" hidden>
+ <div class="menu-wrap">
+  <p class="k">Brasa Club · Menú</p><h2>Elige tu antojo</h2>
+  <div id="cart-box" class="cart-box" aria-live="polite">
+   <div class="cart-head"><div><p class="k">Tu pedido</p><h3>Carrito</h3></div><strong id="cart-total">$0.00</strong></div>
+   <div id="cart-items"><p class="cart-empty">Todavía no has añadido productos.</p></div>
+  </div>
+  <h2>Hamburguesas</h2>
+  <div class="menu-grid">
+   <article class="menu-card"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700&auto=format&fit=crop&q=85" alt="Hamburguesa clásica con queso"><div class="menu-info"><h3>Brasa clásica</h3><p>Carne a la parrilla, cheddar, lechuga y salsa de la casa.</p><div class="menu-buy"><strong>$8.50</strong><button class="add-product" data-name="Brasa clásica" data-price="8.50">Añadir al carrito</button></div></div></article>
+   <article class="menu-card"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=700&auto=format&fit=crop&q=85" alt="Hamburguesa doble con queso"><div class="menu-info"><h3>Doble queso</h3><p>Doble carne, doble cheddar y cebolla caramelizada.</p><div class="menu-buy"><strong>$10.50</strong><button class="add-product" data-name="Doble queso" data-price="10.50">Añadir al carrito</button></div></div></article>
+   <article class="menu-card"><img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=700&auto=format&fit=crop&q=85" alt="Hamburguesa de pollo crujiente"><div class="menu-info"><h3>Crispy chicken</h3><p>Pollo crujiente, lechuga fresca y mayonesa especial.</p><div class="menu-buy"><strong>$9.00</strong><button class="add-product" data-name="Crispy chicken" data-price="9.00">Añadir al carrito</button></div></div></article>
+   <article class="menu-card"><img src="https://images.unsplash.com/photo-1639262881416-01dca65c37ce?w=700&auto=format&fit=crop&q=85" alt="Hamburguesa BBQ"><div class="menu-info"><h3>BBQ ahumada</h3><p>Carne a la parrilla, bacon crujiente y salsa BBQ.</p><div class="menu-buy"><strong>$9.75</strong><button class="add-product" data-name="BBQ ahumada" data-price="9.75">Añadir al carrito</button></div></div></article>
+  </div>
+  <h2>Papas</h2>
+  <div class="menu-grid">
+   <article class="menu-card"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=700&auto=format&fit=crop&q=85" alt="Papas fritas doradas"><div class="menu-info"><h3>Papas clásicas</h3><p>Papas doradas y crujientes con sal.</p><div class="menu-buy"><strong>$3.25</strong><button class="add-product" data-name="Papas clásicas" data-price="3.25">Añadir al carrito</button></div></div></article>
+   <article class="menu-card"><img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=700&auto=format&fit=crop&q=85" alt="Papas fritas con queso"><div class="menu-info"><h3>Papas cheddar</h3><p>Papas crujientes cubiertas de salsa cheddar.</p><div class="menu-buy"><strong>$4.50</strong><button class="add-product" data-name="Papas cheddar" data-price="4.50">Añadir al carrito</button></div></div></article>
+  </div>
+  <h2>Bebidas</h2>
+  <div class="menu-grid">
+   <article class="menu-card"><img src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=700&auto=format&fit=crop&q=85" alt="Refresco frío"><div class="menu-info"><h3>Refresco</h3><p>Botella fría.</p><div class="menu-buy"><strong>$2.00</strong><button class="add-product" data-name="Refresco" data-price="2.00">Añadir al carrito</button></div></div></article>
+   <article class="menu-card"><img src="https://images.unsplash.com/photo-1631308492942-3a713d7fd02e?auto=format&fit=crop&w=700&q=85" alt="Limonada fresca"><div class="menu-info"><h3>Limonada</h3><p>Limonada natural con hielo.</p><div class="menu-buy"><strong>$2.75</strong><button class="add-product" data-name="Limonada" data-price="2.75">Añadir al carrito</button></div></div></article>
+   <article class="menu-card"><img src="https://images.unsplash.com/photo-1568309344402-e55115e869fe?w=700&auto=format&fit=crop&q=85" alt="Té helado con hielo"><div class="menu-info"><h3>Ice tea</h3><p>Té frío servido con hielo.</p><div class="menu-buy"><strong>$2.50</strong><button class="add-product" data-name="Ice tea" data-price="2.50">Añadir al carrito</button></div></div></article>
+  </div>
+  <button id="back-story" type="button">Volver a la historia</button>
+ </div>
+</section>
+
+
+
+
+
+
+
+</main>
+<script>
+(function(){
+const $=i=>document.getElementById(i),secs=[...document.querySelectorAll('main > section:not(#menu-catalog):not(#menu-entry)')],texts=secs.map(s=>s.firstElementChild);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('again').onclick=()=>scrollTo({top:0,behavior:still?'auto':'smooth'});
+const burger=$('burger'),fries=$('fries'),glow=$('glow');
+const poly=(pts,ox,w,h)=>'polygon('+pts.map(p=>((p[0]-ox)/w*100).toFixed(2)+'% '+(p[1]/h*100).toFixed(2)+'%').join(',')+')';
+const piece=(par,clip)=>{const d=document.createElement('div');d.className='pz';if(clip)d.style.clipPath=clip;par.appendChild(d);return d};
+/* cortes entre ingredientes, en píxeles de la foto */
+const cuts=[
+ [[0,0],[900,0]],
+ [[0,245],[100,250],[250,268],[450,265],[650,275],[800,292],[900,292]],
+ [[0,310],[105,316],[250,318],[350,326],[450,316],[600,328],[780,336],[900,336]],
+ [[0,315],[60,330],[120,372],[250,425],[400,438],[520,388],[640,418],[780,385],[900,350]],
+ [[0,485],[100,465],[200,475],[300,512],[450,508],[520,482],[640,502],[700,478],[900,462]],
+ [[0,556],[170,552],[350,527],[480,524],[620,550],[740,556],[900,580]],
+ [[0,570],[100,575],[200,662],[300,692],[450,706],[600,692],[700,652],[800,592],[900,585]],
+ [[0,840],[900,840]]];
+const layers=cuts.slice(0,-1).map((c,i)=>{const l=piece(burger,poly(c.concat(cuts[i+1].slice().reverse()),15,862,836));l.style.zIndex=10-i;return l});
+piece(fries);
+const shapes=[
+ [[395,195],[470,200],[415,470],[345,460]],[[180,185],[250,175],[325,440],[262,478]],
+ [[285,305],[325,310],[355,500],[268,492],[262,390]],[[540,355],[592,380],[455,505],[402,498],[440,420]],
+ [[578,45],[625,40],[645,200],[580,205]],[[232,18],[272,8],[312,230],[270,240]],
+ [[625,282],[700,290],[585,440],[545,420]],[[92,250],[145,258],[245,445],[212,478]]];
+const dirs=[[60,-520,200],[-300,-330,-160],[-330,60,240],[330,-40,-220],[260,-400,180],[-150,-430,-240],[350,-260,260],[-360,-160,-200]];
+const flyers=[];
+for(let n=0;n<16;n++){const sh=shapes[n%8],el=piece(fries,poly(sh,31,719,830));
+ const cx=sh.reduce((a,p)=>a+p[0],0)/sh.length-31,cy=sh.reduce((a,p)=>a+p[1],0)/sh.length;
+ el.style.transformOrigin=(cx/719*100)+'% '+(cy/830*100)+'%';
+ const d=dirs[n%8],k=n<8?1:.6;flyers.push({el,x:d[0]*k*(n<8?1:-1),y:d[1]*k+(n<8?0:40),r:d[2],s:n*1.7})}
+const sparks=[...Array(40)].map((_,i)=>{const e=document.createElement('i');$('sparks').appendChild(e);return{e,x:(i*37%100)/100,y:(i*61%100)/100,v:.12+(i%7)*.04}});
+/* guion: un estado por escena. x, y en fracciones de la zona visual */
+const K=[
+ {bg:'#b8261b',ex:0,fire:0,bx:0,by:0,bs:1,fx:1.6,fy:1.2,fs:.8,burst:0,ry:0},
+ {bg:'#1f3d2b',ex:1,fire:0,bx:0,by:-.035,bs:.6,fx:1.6,fy:1.2,fs:.8,burst:0,ry:14},
+ {bg:'#1a0b08',ex:0,fire:1,bx:0,by:-.06,bs:1.18,fx:-1.6,fy:1.2,fs:.8,burst:0,ry:-12},
+ {bg:'#d9820f',ex:0,fire:0,bx:-1.8,by:0,bs:.6,fx:0,fy:.05,fs:.95,burst:1,ry:0},
+ {bg:'#7a1410',ex:0,fire:0,bx:-.19,by:.04,bs:.68,fx:.27,fy:-.02,fs:.6,burst:0,ry:0}];
+const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),ease=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
+let W,H,cx,cy,zw,bw,fw,target=0,p=0,mx=0;
+function resize(){W=$('stage').clientWidth;H=$('stage').clientHeight;const wide=W>H;
+ cx=wide?W*.68:W/2;cy=wide?H*.5:H*.35;zw=wide?W*.56:W;
+ bw=Math.min(zw*.86,H*(wide?.68:.46));fw=Math.min(zw*.78,H*(wide?.6:.4));
+ burger.style.width=bw+'px';burger.style.height=bw*836/862+'px';
+ fries.style.width=fw+'px';fries.style.height=fw*830/719+'px';read()}
+function read(){const mid=scrollY+innerHeight*.6;let v=0;
+ secs.forEach((s,i)=>{if(mid>=s.offsetTop)v=i});
+ texts.forEach((t,i)=>t.classList.toggle('on',i===v));
+ const originalEnd=secs[4].offsetTop+secs[4].offsetHeight-innerHeight,q=Math.max(0,Math.min(1,scrollY/Math.max(1,originalEnd)));
+ target=q*(K.length-1);$('bar').style.width=q*100+'%'}
+addEventListener('scroll',read,{passive:true});addEventListener('resize',resize);
+addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5,{passive:true});
+function frame(ms){
+ const t=still?0:ms/1000;p+=(target-p)*(still?1:.09);
+ const i=Math.min(K.length-2,Math.floor(p)),f=ease(Math.min(1,Math.max(0,(p-i-.12)/.76))),a=K[i],b=K[i+1],v=k=>mix(a[k],b[k],f);
+ const A=rgb(a.bg),B=rgb(b.bg);document.body.style.backgroundColor='rgb('+A.map((c,n)=>Math.round(mix(c,B[n],f)))+')';
+ const ex=v('ex'),heat=v('fire'),burst=v('burst'),bh=bw*836/862,fh=fw*830/719;
+ burger.style.transform=`translate3d(${cx+v('bx')*zw-bw/2}px,${cy+v('by')*H-bh/2+Math.sin(t*1.6)*7}px,0) scale(${v('bs')}) rotateY(${v('ry')+Math.sin(t*.7)*9+mx*24}deg) rotateZ(${Math.sin(t*.9)*1.2}deg)`;
+ layers.forEach((l,n)=>l.style.transform=`translate3d(${Math.sin(t+n*1.3)*ex*bw*.025}px,${(n-3)*ex*bh*.09}px,${ex*(3-Math.abs(n-3))*14}px)`);
+ glow.style.opacity=heat*(.85+.15*Math.sin(t*9));
+ sparks.forEach((s,n)=>{const y=(s.y+t*s.v)%1;s.e.style.opacity=heat*(1-y);s.e.style.transform=`translate(${s.x*W+Math.sin(t*2+n)*14}px,${H*(1-y*.85)}px)`});
+ fries.style.transform=`translate3d(${cx+v('fx')*zw-fw/2}px,${cy+v('fy')*H-fh/2+Math.sin(t*1.4+2)*7}px,0) scale(${v('fs')}) rotateY(${Math.sin(t*.6)*10+mx*20}deg)`;
+ const u=fw/719;
+ flyers.forEach(q=>{q.el.style.opacity=burst>.02?1:0;
+  q.el.style.transform=`translate(${q.x*u*burst}px,${(q.y+Math.sin(t*2+q.s)*30)*u*burst}px) rotate(${(q.r+Math.sin(t+q.s)*40)*burst}deg)`});
+ requestAnimationFrame(frame)}
+resize();requestAnimationFrame(frame);
+})();
+</script>
+
+
+<script>
+(function(){
+ const menu=document.getElementById('menu-catalog');
+ const cart={};
+ const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
+ const render=()=>{
+  const names=Object.keys(cart);
+  document.getElementById('cart-items').innerHTML=names.length
+   ? names.map(name=>'<div class="cart-line"><span>'+name+' × '+cart[name].qty+'</span><strong>'+money(cart[name].qty*cart[name].price)+'</strong></div>').join('')
+   : '<p class="cart-empty">Todavía no has añadido productos.</p>';
+  const total=names.reduce((sum,name)=>sum+cart[name].qty*cart[name].price,0);
+  document.getElementById('cart-total').textContent=money(total);
+ };
+ menu.addEventListener('click',e=>{
+  const btn=e.target.closest('.add-product');
+  if(!btn)return;
+  const name=btn.dataset.name,price=Number(btn.dataset.price);
+  if(!cart[name])cart[name]={price,qty:0};
+  cart[name].qty++;
+  render();
+  const box=document.getElementById('cart-box');
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  btn.textContent='Añadido ✓';
+  setTimeout(()=>btn.textContent='Añadir al carrito',900);
+ });
+ document.getElementById('open-menu').addEventListener('click',()=>{
+  menu.hidden=false;
+  menu.scrollIntoView({behavior:'smooth',block:'start'});
+ });
+ document.getElementById('back-story').addEventListener('click',()=>{
+  menu.hidden=true;
+  document.getElementById('menu-entry').scrollIntoView({behavior:'smooth',block:'start'});
+ });
+ render();
+})();
+</script>
+</body>
+</html>
