@@ -1,4 +1,4 @@
-name: Sync and build five independent website copies
+name: Sync remaining website copies and build pizzeria
 
 on:
   push:
@@ -24,12 +24,11 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/originals sites
-          git clone --depth 1 https://github.com/serviciochat/Paginaejemplo.git /tmp/originals/paginaejemplo
           git clone --depth 1 https://github.com/serviciochat/Paginacomida.git /tmp/originals/paginacomida
           git clone --depth 1 https://github.com/serviciochat/Examplepage.git /tmp/originals/examplepage
           git clone --depth 1 https://github.com/serviciochat/Pruebaadepaginas.git /tmp/originals/pruebaadepaginas
 
-          for name in paginaejemplo paginacomida examplepage pruebaadepaginas; do
+          for name in paginacomida examplepage pruebaadepaginas; do
             rm -rf "sites/$name"
             mkdir -p "sites/$name"
             rsync -a --exclude='.git' "/tmp/originals/$name/" "sites/$name/"
