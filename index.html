@@ -8,20 +8,71 @@
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--muted:#aab4c8;--line:#ffffff18;--accent:#a8f0d1}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#243654 0,transparent 42%),var(--bg);color:#f7f8fc;font:16px/1.6 Inter,system-ui,Arial,sans-serif}
-.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:.08em}.tag{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:.08em}.tag{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.lang-switch{display:flex;align-items:center;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:#ffffff0a}.lang-switch button{border:0;border-radius:999px;padding:7px 12px;background:transparent;color:var(--muted);font:700 12px/1.2 inherit;cursor:pointer}.lang-switch button[aria-pressed="true"]{background:var(--accent);color:#07130f}
 .hero{padding:90px 0 60px}.hero h1{font-size:clamp(44px,8vw,88px);line-height:.98;letter-spacing:-.06em;max-width:850px;margin:18px 0}.hero p{max-width:620px;color:var(--muted);font-size:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;padding:18px 0 90px}.card{background:linear-gradient(145deg,#1a2740,#111827);border:1px solid var(--line);border-radius:20px;padding:24px;min-height:235px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-5px);border-color:#a8f0d177}.num{color:var(--accent);font-size:12px;letter-spacing:.15em}.card h2{font-size:23px;line-height:1.15;margin:16px 0 8px}.card p{color:var(--muted);font-size:14px;margin:0 0 22px}.card a{margin-top:auto;display:inline-flex;align-self:flex-start;text-decoration:none;color:#07130f;background:var(--accent);font-weight:750;padding:10px 15px;border-radius:999px;font-size:13px}.note{border-top:1px solid var(--line);padding:22px 0 38px;color:var(--muted);font-size:13px}
+@media(max-width:520px){.nav{align-items:flex-start;flex-wrap:wrap}.hero{padding:65px 0 42px}}
 </style>
 </head>
 <body><div class="wrap">
-<header class="nav"><div class="brand">WEBPAGE <span style="color:var(--accent)">DESIGNS</span></div><div class="tag">Colección de proyectos</div></header>
-<main><section class="hero"><div class="tag">Portfolio · 05 proyectos</div><h1>Diseños web.<br><span style="color:var(--accent)">Una sola colección.</span></h1><p>Explora los cinco diseños completos, reunidos en un solo lugar.</p></section>
+<header class="nav"><div class="brand">WEBPAGE <span style="color:var(--accent)">DESIGNS</span></div><div style="display:flex;align-items:center;gap:14px"><div class="tag" data-i18n="collection">Colección de proyectos</div><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></header>
+<main><section class="hero"><div class="tag" data-i18n="portfolio">Portfolio · 05 proyectos</div><h1><span data-i18n="headline">Diseños web.</span><br><span style="color:var(--accent)" data-i18n="subheadline">Una sola colección.</span></h1><p data-i18n="intro">Explora los cinco diseños completos, reunidos en un solo lugar.</p></section>
 <section class="grid" aria-label="Proyectos">
-<article class="card"><div class="num">PROYECTO 01</div><h2>Pizzería Ejemplo</h2><p>Experiencia web para una pizzería.</p><a href="sites/pizzeriapagina/dist/index.html" target="_blank" rel="noopener">Ver página ↗</a></article>
-<article class="card"><div class="num">PROYECTO 02</div><h2>ConstruEjemplo</h2><p>Web corporativa de construcción e ingeniería.</p><a href="sites/paginaejemplo/index.html" target="_blank" rel="noopener">Ver página ↗</a></article>
-<article class="card"><div class="num">PROYECTO 03</div><h2>Brasa Club 3D</h2><p>Presentación gastronómica con animación y menú.</p><a href="sites/paginacomida/index.html" target="_blank" rel="noopener">Ver página ↗</a></article>
-<article class="card"><div class="num">PROYECTO 04</div><h2>Tienda Perfume</h2><p>Concepto visual de perfumería de autor.</p><a href="sites/examplepage/index.html" target="_blank" rel="noopener">Ver página ↗</a></article>
-<article class="card"><div class="num">PROYECTO 05</div><h2>Haven &amp; Grain</h2><p>Diseño de tienda de mobiliario y decoración.</p><a href="sites/pruebaadepaginas/index.html" target="_blank" rel="noopener">Ver página ↗</a></article>
+<article class="card"><div class="num" data-i18n="project1">PROYECTO 01</div><h2>Pizzería Ejemplo</h2><p data-i18n="desc1">Experiencia web para una pizzería.</p><a href="sites/pizzeriapagina/dist/index.html" target="_blank" rel="noopener" data-i18n="view">Ver página ↗</a></article>
+<article class="card"><div class="num" data-i18n="project2">PROYECTO 02</div><h2>ConstruEjemplo</h2><p data-i18n="desc2">Web corporativa de construcción e ingeniería.</p><a href="sites/paginaejemplo/index.html" target="_blank" rel="noopener" data-i18n="view">Ver página ↗</a></article>
+<article class="card"><div class="num" data-i18n="project3">PROYECTO 03</div><h2>Brasa Club 3D</h2><p data-i18n="desc3">Presentación gastronómica con animación y menú.</p><a href="sites/paginacomida/index.html" target="_blank" rel="noopener" data-i18n="view">Ver página ↗</a></article>
+<article class="card"><div class="num" data-i18n="project4">PROYECTO 04</div><h2>Tienda Perfume</h2><p data-i18n="desc4">Concepto visual de perfumería de autor.</p><a href="sites/examplepage/index.html" target="_blank" rel="noopener" data-i18n="view">Ver página ↗</a></article>
+<article class="card"><div class="num" data-i18n="project5">PROYECTO 05</div><h2>Haven &amp; Grain</h2><p data-i18n="desc5">Diseño de tienda de mobiliario y decoración.</p><a href="sites/pruebaadepaginas/index.html" target="_blank" rel="noopener" data-i18n="view">Ver página ↗</a></article>
 </section></main>
-<footer class="note">Cada diseño se abre dentro de esta colección y conserva sus archivos y recursos locales.</footer>
-</div></body></html>
+<footer class="note" data-i18n="footer">Cada diseño se abre dentro de esta colección y conserva sus archivos y recursos locales.</footer>
+</div>
+<script>
+(function(){
+  const translations = {
+    es: {
+      collection:"Colección de proyectos", portfolio:"Portfolio · 05 proyectos",
+      headline:"Diseños web.", subheadline:"Una sola colección.",
+      intro:"Explora los cinco diseños completos, reunidos en un solo lugar.",
+      project1:"PROYECTO 01",project2:"PROYECTO 02",project3:"PROYECTO 03",project4:"PROYECTO 04",project5:"PROYECTO 05",
+      desc1:"Experiencia web para una pizzería.",
+      desc2:"Web corporativa de construcción e ingeniería.",
+      desc3:"Presentación gastronómica con animación y menú.",
+      desc4:"Concepto visual de perfumería de autor.",
+      desc5:"Diseño de tienda de mobiliario y decoración.",
+      view:"Ver página ↗",
+      footer:"Cada diseño se abre dentro de esta colección y conserva sus archivos y recursos locales."
+    },
+    en: {
+      collection:"Project collection", portfolio:"Portfolio · 05 projects",
+      headline:"Web designs.", subheadline:"One collection.",
+      intro:"Explore five complete website designs, all gathered in one place.",
+      project1:"PROJECT 01",project2:"PROJECT 02",project3:"PROJECT 03",project4:"PROJECT 04",project5:"PROJECT 05",
+      desc1:"Website experience for a pizzeria.",
+      desc2:"Corporate construction and engineering website.",
+      desc3:"Food presentation with animation and menu.",
+      desc4:"Visual concept for a boutique perfume store.",
+      desc5:"Furniture and home decor store design.",
+      view:"View website ↗",
+      footer:"Each design opens within this collection and keeps its own local files and assets."
+    }
+  };
+  function setLanguage(lang){
+    const dict=translations[lang]||translations.es;
+    document.documentElement.lang=lang;
+    document.querySelectorAll("[data-i18n]").forEach(el=>{
+      const key=el.getAttribute("data-i18n");
+      if(Object.prototype.hasOwnProperty.call(dict,key)) el.textContent=dict[key];
+    });
+    document.querySelectorAll("[data-lang]").forEach(btn=>{
+      btn.setAttribute("aria-pressed",String(btn.dataset.lang===lang));
+    });
+    try{localStorage.setItem("webpagedesigns-language",lang)}catch(e){}
+  }
+  document.querySelectorAll("[data-lang]").forEach(btn=>btn.addEventListener("click",()=>setLanguage(btn.dataset.lang)));
+  let initial="es";
+  try{const saved=localStorage.getItem("webpagedesigns-language");if(saved==="en"||saved==="es")initial=saved}catch(e){}
+  setLanguage(initial);
+})();
+</script>
+</body></html>
