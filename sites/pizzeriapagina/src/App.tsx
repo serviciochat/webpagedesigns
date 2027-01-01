@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { getLanguage } from './content';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Ribbon from './components/Ribbon';
