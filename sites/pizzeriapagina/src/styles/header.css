@@ -7,4 +7,10 @@
 .hd-end{justify-self:end;display:flex;align-items:center;gap:1.375rem}
 .hd-hours{transition:opacity 240ms ease,visibility 240ms}
 .hd.is-scrolled .hd-hours{opacity:0;visibility:hidden}
-@media (max-width:767px){.hd{height:3.875rem}.hd-hours,.hd-nav .chip:nth-child(n+2){display:none}.hd-logo{font-size:1.625rem;padding:0 .75rem;height:2.125rem}}
+@media (max-width:767px){.hd{height:3.875rem}.hd-hours,.hd-nav .chip:nth-child(n+2){display:none}.hd-logo{font-size:1.625rem;padding:0 .75rem;height:2.125rem}}
+/* language switch */
+.hd-lang{display:flex;align-items:center;gap:.28rem;padding:.32rem .55rem;border-radius:999px;background:var(--c-paper);color:var(--c-ink);font:600 .75rem/1 var(--font-text);white-space:nowrap}
+.hd-lang button{padding:.12rem .18rem;opacity:.58}
+.hd-lang button.is-active{opacity:1;color:var(--c-tomato)}
+.hd-lang span{opacity:.35}
+@media(max-width:767px){.hd-end{gap:.55rem}.hd-lang{font-size:.7rem;padding:.3rem .42rem}.hd-end>.cta{--d:1.65rem;padding-left:.65rem;gap:.3rem}}
