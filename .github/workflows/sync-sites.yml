@@ -24,13 +24,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/originals sites
-          git clone --depth 1 https://github.com/serviciochat/pizzeriapagina.git /tmp/originals/pizzeriapagina
           git clone --depth 1 https://github.com/serviciochat/Paginaejemplo.git /tmp/originals/paginaejemplo
           git clone --depth 1 https://github.com/serviciochat/Paginacomida.git /tmp/originals/paginacomida
           git clone --depth 1 https://github.com/serviciochat/Examplepage.git /tmp/originals/examplepage
           git clone --depth 1 https://github.com/serviciochat/Pruebaadepaginas.git /tmp/originals/pruebaadepaginas
 
-          for name in pizzeriapagina paginaejemplo paginacomida examplepage pruebaadepaginas; do
+          for name in paginaejemplo paginacomida examplepage pruebaadepaginas; do
             rm -rf "sites/$name"
             mkdir -p "sites/$name"
             rsync -a --exclude='.git' "/tmp/originals/$name/" "sites/$name/"
